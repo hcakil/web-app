@@ -67,7 +67,7 @@ Aynı şirketin eski "AI Engineer" ilanı ayrıca n8n/Zapier/Make gibi otomasyon
 - Eval'in bulduğu hata: uygun program yokken agent aramayı bırakmıyor (dermatoloji 17, 8, 8 arama; bütçe 6) → "en fazla 6 arama" kontrolü her koşuda 10'da 8
 - Kontrollerin kaçırdığı cümle: "It accepts J-1 visas, which fits your lack of visa needs" (vize ihtiyacı olmayan aday)
 - Tek trace'li koşu: ~3,6 sn, ~6k token, ~$0.002
-- NextMatchAI: Mart 2026'dan beri canlı; 63 kayıt, 1 ödeme yapan müşteri, pazarlama bütçesi yok; PostHog ile ölçülüyor
+- NextMatchAI: Mart 2026'dan beri yayında; 63 kayıtlı kullanıcı, 1 ücretli kullanıcı (1 ay), pazarlama bütçesi yok, kullanım dönemsel; PostHog ekli
 - Repo: github.com/hcakil/nextmatch-ai-lab (public, sadece sentetik veri)
 
 ---
@@ -130,7 +130,7 @@ The core AI feature generates personalized outreach drafts to faculty. Instead o
 
 The biggest lesson was that the risky part of an LLM feature is grounding. A draft that cites a paper the professor never wrote is worse than no draft. That's why my next project was an evaluation harness to catch exactly that.
 
-**Doğrula:** Kullanıcı ya da kullanım sayısı söyleyeceksen gerçek rakamı kullan. Elinde yoksa rakam verme.
+**Dikkat:** Rakamları büyütme. "Small but real" çerçevesi dürüst ve yeterli. "Active users" deme; elindeki rakam kayıtlı kullanıcı sayısı, aktif kullanıcı değil.
 
 ---
 
