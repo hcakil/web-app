@@ -3,7 +3,7 @@
 # OPTIMUM7 – VİDEO MÜLAKAT HAZIRLIĞI (HIREFLIX)
 ## AI Engineer / AI Automation Specialist (TR Remote)
 
-Hazırlanma: 13 Aralık 2026, akşam güncellendi (agent ve eval bitti, repo public) · 19 Kasım'da başvurulan "AI Systems Engineer (Claude-First)" ilanı
+Hazırlanma: 13 Aralık 2026, akşam güncellendi (agent ve eval bitti, repo public) · Rol: AI Engineer / AI Automation Specialist (TR Remote), 19 Kasım'da başvurulan "AI Systems Engineer (Claude-First)" ilanı
 
 **Cevaplar İngilizce** (Optimum7 İngilizce istiyor). Açıklamalar Türkçe. Hiçbir cevabı ezberden okuma; madde işaretlerini hatırla, kendi cümlelerinle anlat.
 
@@ -65,6 +65,8 @@ Aynı şirketin eski "AI Engineer" ilanı ayrıca n8n/Zapier/Make gibi otomasyon
 - Program Fit Agent (LangGraph + Gemini): 96 test, hiçbiri modeli çağırmıyor
 - Agent eval: 10 sentetik aday × 3 canlı koşu → ilk öneri 30/30 doğru, yasak program 0
 - Eval'in bulduğu hata: uygun program yokken agent aramayı bırakmıyor (dermatoloji 17, 8, 8 arama; bütçe 6) → "en fazla 6 arama" kontrolü her koşuda 10'da 8
+- Düzeltme ve yeniden ölçüm (13 Aralık akşamı): kodda 6 çağrı limiti + "eşleşme yok" mesajı → 3 yeni koşuda 10'da 10; dermatoloji 3, 2, 2 arama; diğer kontroller değişmedi, ilk tercihler aynı kaldı. Toplam 60 koşu, 60/60 doğru ilk öneri
+- Dürüst not: limitin canlıda hiç devreye girip girmediği bilinmiyor (en çok 6 çağrı görüldü); düşüşü büyük ihtimalle mesaj sağladı
 - Kontrollerin kaçırdığı cümle: "It accepts J-1 visas, which fits your lack of visa needs" (vize ihtiyacı olmayan aday)
 - Tek trace'li koşu: ~3,6 sn, ~6k token, ~$0.002
 - NextMatchAI: Mart 2026'dan beri yayında; 63 kayıtlı kullanıcı, 1 ücretli kullanıcı (1 ay), pazarlama bütçesi yok, kullanım dönemsel; PostHog ekli
@@ -124,9 +126,9 @@ The key point for me is that AI generates and I decide. I treat Claude like a ve
 
 NextMatchAI is a product I built for international medical graduates who apply for observerships and research positions in the US. It's a Flutter web app with TypeScript Cloud Functions on Firebase.
 
-It's been live since March 2026. It's small: 63 people have signed up and one became a paying customer, with no marketing budget, and usage follows the application season. But they're real users with real stakes, and the product is instrumented with PostHog.
-
 The core AI feature generates personalized outreach drafts to faculty. Instead of just prompting a model, the backend pulls the faculty member's publications from PubMed and builds a research-fit brief, so the draft can reference real work. Around that I added the production pieces: retries when the model is overloaded, server-side quota and subscription checks, and a contact-discovery pipeline that tries multiple providers with caching.
+
+It's been live since March 2026. It's small: 63 people have signed up and one became a paying customer, with no marketing budget, and usage follows the application season. But they're real users with real stakes, and the product is instrumented with PostHog.
 
 The biggest lesson was that the risky part of an LLM feature is grounding. A draft that cites a paper the professor never wrote is worse than no draft. That's why my next project was an evaluation harness to catch exactly that.
 
@@ -162,7 +164,9 @@ In my public repo I built a tool-using agent that recommends residency programs,
 
 But the eval also found a real failure: when there's no matching program, the agent gives the right answer and then keeps searching, up to seventeen tool calls against a budget of six. And reading the runs found a sentence that passed every check with wrong reasoning: it told a candidate who needs no visa that a J-1 program "fits your lack of visa needs".
 
-So the next steps are a stopping rule, scored before and after, and a claim-level check, probably an LLM judge that I'd calibrate against examples like that one. CI replays recorded runs, so it needs no API key.
+So I fixed it and measured again: a hard cap of six tool calls in code, plus a clearer "no match" message from the search tool. Over three new runs the budget check went from eight out of ten to ten out of ten, dermatology dropped from seventeen searches to two or three, and no other check got worse. To be honest about it: the cap probably never fired in those runs, so most of the improvement likely came from the message, and I wrote that down instead of claiming the cap did it.
+
+The next step is a claim-level check, probably an LLM judge that I'd calibrate against examples like that visa sentence. CI replays recorded runs, so it needs no API key.
 
 **İpucu:** Repo linkini söyle: "It's public on my GitHub, nextmatch-ai-lab."
 
@@ -244,7 +248,7 @@ I understand where no-code platforms shine: quick integrations between SaaS tool
 
 I built a single agent end to end in LangGraph with Gemini: it uses two tools, a program search and a publications lookup, and returns a structured answer with program ids and the sources behind each recommendation. The design choice I care about most is that the hard rules, like "the program must exist" and "the visa must fit", are checked in code after the model answers, not trusted to the prompt. Every run is traced in Langfuse, so I can see each model call, the tool calls, latency and cost.
 
-It's measured with my own eval harness: thirty out of thirty correct first choices over three runs, plus one failure mode the eval surfaced, which is that it doesn't know when to stop searching on a no-match.
+It's measured with my own eval harness. The eval surfaced one failure mode: on a no-match it didn't know when to stop searching. I added a limit and a better tool message, re-ran it, and the budget check went from eight to ten out of ten without changing any first choice. Sixty runs in total, sixty correct first choices.
 
 I haven't built multi-agent systems in production. MCP is my next step: exposing the agent's two tools as an MCP server so Claude or any other client can use them.
 
