@@ -67,6 +67,7 @@ Aynı şirketin eski "AI Engineer" ilanı ayrıca n8n/Zapier/Make gibi otomasyon
 - Eval'in bulduğu hata: uygun program yokken agent aramayı bırakmıyor (dermatoloji 17, 8, 8 arama; bütçe 6) → "en fazla 6 arama" kontrolü her koşuda 10'da 8
 - Kontrollerin kaçırdığı cümle: "It accepts J-1 visas, which fits your lack of visa needs" (vize ihtiyacı olmayan aday)
 - Tek trace'li koşu: ~3,6 sn, ~6k token, ~$0.002
+- NextMatchAI: Mart 2026'dan beri canlı; 63 kayıt, 1 ödeme yapan müşteri, pazarlama bütçesi yok; PostHog ile ölçülüyor
 - Repo: github.com/hcakil/nextmatch-ai-lab (public, sadece sentetik veri)
 
 ---
@@ -122,6 +123,8 @@ The key point for me is that AI generates and I decide. I treat Claude like a ve
 **Neden soruyorlar:** İlanın ikinci şartı.
 
 NextMatchAI is a product I built for international medical graduates who apply for observerships and research positions in the US. It's a Flutter web app with TypeScript Cloud Functions on Firebase.
+
+It's been live since March 2026. It's small: 63 people have signed up and one became a paying customer, with no marketing budget, and usage follows the application season. But they're real users with real stakes, and the product is instrumented with PostHog.
 
 The core AI feature generates personalized outreach drafts to faculty. Instead of just prompting a model, the backend pulls the faculty member's publications from PubMed and builds a research-fit brief, so the draft can reference real work. Around that I added the production pieces: retries when the model is overloaded, server-side quota and subscription checks, and a contact-discovery pipeline that tries multiple providers with caching.
 
