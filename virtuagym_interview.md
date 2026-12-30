@@ -72,6 +72,8 @@ Blue Domain focuses on billing and payments. The role emphasizes PHP, event-driv
 >
 > My strongest production experience is with Dart, TypeScript, JavaScript and cloud-based services. I also have earlier experience with C# and SQL Server.
 >
+> At Labor, one of our products started with a Go backend and later moved to PHP, so I've worked with a PHP backend in production, mainly from the integration and API side.
+>
 > Throughout my career, I've worked with different technologies, but my core strengths have always been system design, API development, testing and solving production problems.
 >
 > I'm confident in my ability to ramp up in PHP, although I understand that the role requires significant PHP experience. I'd be interested to understand how much flexibility there is around that requirement.
@@ -84,13 +86,25 @@ Blue Domain focuses on billing and payments. The role emphasizes PHP, event-driv
 
 ### 6. Do you have experience with billing and payment systems?
 
-> Yes, although not at the same scale as Virtuagym. In my own SaaS product, NextMatchAI, I integrated subscription billing through a third-party provider.
+> Yes, in several products, although not at Virtuagym's scale.
 >
-> I implemented server-side subscription checks, authorization, usage quotas and access control based on subscription status. That gave me practical experience with subscription-based business models and the relationship between billing and product functionality.
+> At Labor, our products included subscriptions and in-app payments. Bilsem Online had subscription-based access, and our mobile apps used Apple and Google in-app subscriptions. In another product, users scanned a QR code to connect to an IoT device, ordered from a menu and paid inside the app. That backend started in Go and later moved to PHP.
 >
-> I haven't built a payment processor or a large-scale financial ledger, but I understand the importance of reliability and consistency in these systems.
+> At Rent Ready, customer payments were collected manually, but billing and payout calculations ran in a separate service, and I worked with that data in our apps, for example the contractor payouts screen.
+>
+> In my own SaaS product, NextMatchAI, I integrated subscription billing through a third-party provider, with server-side subscription checks, usage quotas and access control based on subscription status.
+>
+> I haven't built a payment processor or a large-scale financial ledger, but I understand why consistency and reliability matter so much in these systems.
 
-**If asked about preventing duplicate charges (design knowledge, not claimed experience):** idempotency keys, durable payment states, deduplicate verified webhooks, reconcile provider records and avoid blindly retrying an uncertain charge.
+**Remember:** Labor (Bilsem Online subscriptions, Apple/Google in-app subscriptions, QR + IoT in-app ordering and payment, Go → PHP backend) · Rent Ready (billing and payout calculations, manual collection) · NextMatchAI (subscription-aware access).
+
+**If asked how to prevent duplicate charges:**
+
+> I'd make every payment operation idempotent. The client creates an idempotency key once per purchase attempt and reuses it on every retry. The server stores that key with a durable payment state, such as pending, succeeded or failed, so a repeated request returns the existing result instead of charging again.
+>
+> Provider webhooks are verified and deduplicated by the provider's event or transaction ID before anything is applied. If the outcome of a charge is uncertain, for example after a timeout, I wouldn't blindly retry. I'd query the provider first. And a scheduled reconciliation job compares our records with the provider's, so a missed webhook gets caught.
+
+**Flow:** idempotency key → payment record (pending) → provider call → verified webhook (dedupe by event / transaction ID) → state update (succeeded / failed) → nightly reconciliation.
 
 <a id="q7"></a>
 
@@ -115,6 +129,8 @@ Blue Domain focuses on billing and payments. The role emphasizes PHP, event-driv
 > I haven't operated Kafka in production, so I wouldn't claim direct Kafka expertise. However, I'm familiar with the underlying concepts, including producers, consumers, event processing and eventual consistency.
 >
 > I'd be interested in building deeper hands-on experience with Kafka.
+
+**Remember:** Kafka is a distributed event log: topics, partitions, offsets, consumer groups, retention and replay. Service Bus is closer to a message broker, where a message is removed once it's processed. Azure Event Hubs is the Azure service closest to Kafka and even exposes a Kafka-compatible endpoint.
 
 <a id="q9"></a>
 
@@ -299,10 +315,11 @@ Fitness business SaaS · Billing & payments · Business-critical reliability · 
 - **NextMatchAI / Labor:** Subscription SaaS ownership and small-team leadership.
 
 ### Honest technical fit
-- PHP: Some exposure, no deep recent production expertise.
+- PHP: Worked with a PHP backend at Labor (Go → PHP), mainly from the integration side; no deep recent production expertise.
 - Vue.js: Limited experience.
-- Kafka: No direct production experience. Azure Service Bus and Azure Functions are relevant adjacent experience.
-- Payments: Third-party subscription billing integration; no payment-processor or ledger ownership.
+- Kafka: No direct production experience. Azure Service Bus and Azure Functions are relevant adjacent experience; Event Hubs is Azure's Kafka-like service.
+- Payments: Labor (subscriptions, Apple/Google in-app subscriptions, QR + IoT in-app ordering and payment), Rent Ready billing and payout calculations, NextMatchAI subscriptions. No payment-processor or ledger ownership.
+- Duplicate charges: idempotency key, durable payment state, deduplicated verified webhooks, query before retry, reconciliation.
 - AI: Assistant, not a substitute for judgment; validate through reviews and tests.
 
 ### Logistics
