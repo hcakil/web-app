@@ -326,15 +326,12 @@
     <header class="topbar">
         <div class="topbar-inner">
             <div class="brand">Docs</div>
-            <div class="segments" role="tablist" aria-label="Documents">
-                <a class="segment" href="virtuagym.html"><strong>Virtuagym</strong></a>
-                <button class="segment" role="tab" id="tab-red-alert" data-doc="red-alert" aria-selected="true" aria-controls="doc">Red Alert Plan</button>
+            <nav class="segments" aria-label="Documents">
+                <a class="segment" id="link-virtuagym" href="virtuagym.html"><strong>Virtuagym</strong></a>
                 <a class="segment" href="thesis.html">Thesis</a>
-                <a class="segment" href="destek-al.html">Destek AL</a>
-                <a class="segment" href="optimum7.html">Optimum7</a>
-            </div>
+            </nav>
             <div class="actions">
-                <a id="downloadLink" href="red_alert_plan_1.md" download>Download .md</a>
+                <a id="downloadLink" href="virtuagym_interview.md" download>Download .md</a>
             </div>
         </div>
     </header>
@@ -342,27 +339,27 @@
     <main>
         <div class="sheet">
             <p class="doc-meta">
-                <span id="docTitle">Red Alert Plan</span>
-                <span id="docFile">red_alert_plan_1.md</span>
+                <span id="docTitle">Virtuagym</span>
+                <span id="docFile">virtuagym_interview.md</span>
             </p>
             <div id="err" hidden></div>
-            <article id="doc" class="loading" role="tabpanel" aria-labelledby="tab-red-alert">Loading…</article>
+            <article id="doc" class="loading" role="region" aria-labelledby="link-virtuagym">Loading…</article>
         </div>
     </main>
 
     <script>
         (function () {
             const DOCS = {
-                'red-alert': {
-                    id: 'red-alert',
-                    title: 'Red Alert Plan',
-                    file: 'red_alert_plan_1.md',
-                    tabId: 'tab-red-alert'
+                'virtuagym': {
+                    id: 'virtuagym',
+                    title: 'Virtuagym',
+                    file: 'virtuagym_interview.md',
+                    tabId: 'link-virtuagym'
                 }
             };
 
             const cache = {};
-            let activeId = 'red-alert';
+            let activeId = 'virtuagym';
             let mermaidReady = false;
 
             const errEl = document.getElementById('err');
@@ -458,9 +455,7 @@
             }
 
             function resolveIdFromHash() {
-                const hash = (location.hash || '').replace(/^#/, '');
-                if (hash === 'red-alert' || hash === 'redalert' || hash === 'red') return 'red-alert';
-                return 'red-alert';
+                return 'virtuagym';
             }
 
             tabs.forEach((btn) => {
